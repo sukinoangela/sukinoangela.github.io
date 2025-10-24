@@ -1,0 +1,965 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Droguería Teledrogas - Piedecuesta</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: white;
+            color: #333;
+        }
+
+        .blue-primary {
+            color: #2563eb;
+        }
+
+        .bg-blue-primary {
+            background-color: #2563eb;
+        }
+
+        .bg-blue-light {
+            background-color: #eff6ff;
+        }
+
+        .text-blue-primary {
+            color: #2563eb;
+        }
+
+        .border-blue-primary {
+            border-color: #2563eb;
+        }
+
+        .btn-blue {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-blue:hover {
+            background-color: #1d4ed8;
+        }
+
+        header {
+            background-color: white;
+            border-bottom: 2px solid #2563eb;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+
+        .cart-btn:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 20px;
+            border-radius: 25px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 40px 0;
+            background-color: #eff6ff;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #dbeafe;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-item i {
+            color: #2563eb;
+            font-size: 28px;
+            margin-bottom: 12px;
+            background: rgba(37, 99, 235, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-item h4 {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 50px;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 35px 25px;
+            border-radius: 16px;
+            background-color: #eff6ff;
+            border: 2px solid #dbeafe;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.2);
+            border-color: #2563eb;
+        }
+
+        .service-icon {
+            color: #2563eb;
+            font-size: 36px;
+            margin-bottom: 20px;
+            background: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+
+        .products-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .products-intro h3 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .products-intro p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.25);
+            border-color: #2563eb;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        .product-category {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating i {
+            color: #f59e0b;
+            font-size: 14px;
+        }
+
+        .rating span {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .add-to-cart {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            color: #1d4ed8;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about .logo {
+            margin-bottom: 25px;
+        }
+
+        .footer-about p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .footer-contact-info {
+            color: #94a3b8;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .footer-contact-info i {
+            margin-right: 12px;
+            color: #60a5fa;
+            width: 20px;
+            text-align: center;
+        }
+
+        .footer-column h4 {
+            color: #93c5fd;
+            font-weight: bold;
+            margin-bottom: 22px;
+            font-size: 19px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #60a5fa;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column ul li a:hover {
+            color: #93c5fd;
+        }
+
+        .footer-column ul li a i {
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .footer-column ul li a:hover i {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .hero-info {
+                gap: 15px;
+                flex-direction: column;
+            }
+            
+            .contact-card {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .product-info {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 22px;
+            }
+            
+            .hero h2 {
+                font-size: 26px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .btn-blue {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 id="drogueria-name">Droguería Teledrogas</h1>
+                        <p id="drogueria-location">Cuidando tu salud en Piedecuesta</p>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <a href="#" class="cart-btn" id="cart-button">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">Carrito (0)</span>
+                    </a>
+                    <button class="btn-blue" id="order-button">Pedir Ahora</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 id="hero-title">Tu salud es nuestra prioridad</h2>
+            <p id="hero-description">En Droguería Teledrogas ofrecemos los mejores productos farmacéuticos con entrega rápida y atención profesional en Piedecuesta-Santander.</p>
+            <div class="hero-info">
+                <div class="hero-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Abierto 24/7</span>
+                </div>
+                <div class="hero-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Entrega en 2 horas</span>
+                </div>
+                <div class="hero-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Productos certificados</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Dirección</h4>
+                        <p id="address-line1">Calle 11# 4-07 Barrio la Feria</p>
+                        <p id="address-line2">Piedecuesta-Santander</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h4>Teléfono</h4>
+                        <p id="phone-number">311 210 4416</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <h4>Horario</h4>
+                        <p>24 horas, 7 días a la semana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h3 class="section-title">Nuestros Servicios</h3>
+            <div class="services-grid" id="services-container">
+                <!-- Services will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-intro">
+                <h3 class="section-title">Productos Destacados</h3>
+                <p>Descubre nuestra selección de productos más populares y recomendados por nuestros farmacéuticos profesionales.</p>
+            </div>
+            <div class="products-grid" id="products-container">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-prescription-bottle-alt"></i>
+                        </div>
+                        <span class="logo-text" style="color: white; font-size: 22px; font-weight: bold;" id="footer-drogueria-name">Droguería Teledrogas</span>
+                    </div>
+                    <p>Tu farmacia de confianza en Piedecuesta-Santander, siempre cerca cuando más lo necesitas. Comprometidos con tu bienestar y salud.</p>
+                    <div class="footer-contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="footer-address">Calle 11# 4-07 Barrio la Feria, Piedecuesta-Santander</span></p>
+                        <p><i class="fas fa-phone"></i> <span id="footer-phone">311 210 4416</span></p>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Medicamentos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Suplementos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cuidado Personal</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Equipos Médicos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Higiene</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Entrega a Domicilio</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Consulta Farmacéutica</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Recetas Médicas</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Seguimiento de Tratamientos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Atención 24/7</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Droguería Teledrogas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Droguería data
+        const drogueriaData = {
+            name: "Droguería Teledrogas",
+            address: {
+                street: "Calle 11# 4-07 Barrio la Feria",
+                city: "Piedecuesta-Santander"
+            },
+            phone: "311 210 4416",
+            services: [
+                {
+                    icon: "fas fa-box",
+                    title: "Entrega a Domicilio",
+                    description: "Recibe tus medicamentos en la puerta de tu casa con total comodidad y seguridad."
+                },
+                {
+                    icon: "fas fa-shipping-fast",
+                    title: "Envíos Rápidos",
+                    description: "Entregas en menos de 2 horas en todo Piedecuesta y zonas aledañas."
+                },
+                {
+                    icon: "fas fa-shield-alt",
+                    title: "Productos Certificados",
+                    description: "Todos nuestros productos son originales, certificados y de la más alta calidad."
+                },
+                {
+                    icon: "fas fa-user-md",
+                    title: "Atención Profesional",
+                    description: "Farmacéuticos expertos disponibles 24/7 para resolver todas tus dudas."
+                }
+            ],
+            products: [
+                {
+                    id: 1,
+                    name: "Paracetamol 500mg",
+                    price: "$98.900",
+                    category: "Medicamentos",
+                    rating: 4.8,
+                    image: "https://farmaciauniversalpe.vtexassets.com/arquivos/ids/156423/00908_1.jpg?v=638417260707800000"
+                },
+                {
+                    id: 2,
+                    name: "Vitamina C 1000mg",
+                    price: "$54.900",
+                    category: "Suplementos",
+                    rating: 4.9,
+                    image: "https://m.media-amazon.com/images/I/71GV-HLgI3L.jpg"
+                },
+                {
+                    id: 3,
+                    name: "Crema Hidratante",
+                    price: "$65.900",
+                    category: "Cuidado Personal",
+                    rating: 4.7,
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqCrkrpbYL38FI--FqZYQl1cZqFmjW9RFPkPTBgTA8Dohh91kZWfzJGvR0wvKQ1dxeAM0&usqp=CAU"
+                },
+                {
+                    id: 4,
+                    name: "Mascarilla Quirúrgica",
+                    price: "$7.500",
+                    category: "Protección",
+                    rating: 4.6,
+                    image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSE12p1NEqx9C6hWuTmH9pw3L-0ZRKMFm-7yTQTCSMCkb_qg1NSRBL7go8yOxPEugSBkJU6yxSw2ZpJ0nwgbbR5hpC2fWEgaCxk81kT6ZmsZQ7uiB_rcRpy"
+                },
+                {
+                    id: 5,
+                    name: "Jabón Antibacterial",
+                    price: "$6.500",
+                    category: "Higiene",
+                    rating: 4.5,
+                    image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSEykT9_1tekLqUZZjDialerkCDS3437sArCdv-DG1ixvZ9lRUZ-rnodq6tmyfRycTAM4zLE4_aH8LYWcFGQOpOQv1SKL-77uhMYMbtb0akFYzagdiX5k-29Q"
+                },
+                {
+                    id: 6,
+                    name: "Termómetro Digital",
+                    price: "$18.600",
+                    category: "Equipos Médicos",
+                    rating: 4.8,
+                    image: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRCcrGZOsp5K7nkqkaSwWA7PwcTBxBtE7_p4SWVUE4_dnpICmHerZpltBzyxYVrd5egCd7jdecI17wYHXDoDoMpI_guKr-MHssopmghV2QbYh6KEvXsZ_YBkw"
+                }
+            ]
+        };
+
+        // Cart functionality
+        let cart = [];
+
+        // DOM Elements
+        const elements = {
+            drogueriaName: document.getElementById('drogueria-name'),
+            drogueriaLocation: document.getElementById('drogueria-location'),
+            heroTitle: document.getElementById('hero-title'),
+            heroDescription: document.getElementById('hero-description'),
+            addressLine1: document.getElementById('address-line1'),
+            addressLine2: document.getElementById('address-line2'),
+            phoneNumber: document.getElementById('phone-number'),
+            footerDrogueriaName: document.getElementById('footer-drogueria-name'),
+            footerAddress: document.getElementById('footer-address'),
+            footerPhone: document.getElementById('footer-phone'),
+            cartButton: document.getElementById('cart-button'),
+            cartCount: document.getElementById('cart-count'),
+            orderButton: document.getElementById('order-button'),
+            servicesContainer: document.getElementById('services-container'),
+            productsContainer: document.getElementById('products-container')
+        };
+
+        // Initialize the page
+        function initializePage() {
+            // Set droguería information
+            elements.drogueriaName.textContent = drogueriaData.name;
+            elements.drogueriaLocation.textContent = `Cuidando tu salud en ${drogueriaData.address.city}`;
+            elements.heroTitle.textContent = "Tu salud es nuestra prioridad";
+            elements.heroDescription.textContent = `En ${drogueriaData.name} ofrecemos los mejores productos farmacéuticos con entrega rápida y atención profesional en ${drogueriaData.address.city}.`;
+            elements.addressLine1.textContent = drogueriaData.address.street;
+            elements.addressLine2.textContent = drogueriaData.address.city;
+            elements.phoneNumber.textContent = drogueriaData.phone;
+            elements.footerDrogueriaName.textContent = drogueriaData.name;
+            elements.footerAddress.textContent = `${drogueriaData.address.street}, ${drogueriaData.address.city}`;
+            elements.footerPhone.textContent = drogueriaData.phone;
+
+            // Render services
+            renderServices();
+            
+            // Render products
+            renderProducts();
+
+            // Add event listeners
+            addEventListeners();
+        }
+
+        // Render services
+        function renderServices() {
+            elements.servicesContainer.innerHTML = '';
+            
+            drogueriaData.services.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    <div class="service-icon">
+                        <i class="${service.icon}"></i>
+                    </div>
+                    <h4>${service.title}</h4>
+                    <p>${service.description}</p>
+                `;
+                elements.servicesContainer.appendChild(serviceCard);
+            });
+        }
+
+        // Render products
+        function renderProducts() {
+            elements.productsContainer.innerHTML = '';
+            
+            drogueriaData.products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" class="product-image" alt="${product.name}">
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h4 class="product-name">${product.name}</h4>
+                            <span class="product-price">${product.price}</span>
+                        </div>
+                        <p class="product-category">${product.category}</p>
+                        <div class="product-footer">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>${product.rating}</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="${product.id}">
+                                Agregar <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                elements.productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Add event listeners
+        function addEventListeners() {
+            // Add to cart buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+
+            // Order button
+            elements.orderButton.addEventListener('click', function() {
+                if (cart.length > 0) {
+                    alert(`¡Gracias por tu pedido! Se ha enviado tu solicitud con ${cart.length} productos.`);
+                    cart = [];
+                    updateCartDisplay();
+                } else {
+                    alert('Por favor agrega productos al carrito antes de realizar tu pedido.');
+                }
+            });
+
+            // Cart button
+            elements.cartButton.addEventListener('click', function() {
+                if (cart.length > 0) {
+                    const productNames = cart.map(id => {
+                        const product = drogueriaData.products.find(p => p.id === id);
+                        return product ? product.name : '';
+                    }).join(', ');
+                    alert(`Productos en tu carrito:\n${productNames}`);
+                } else {
+                    alert('Tu carrito está vacío. ¡Agrega algunos productos!');
+                }
+            });
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            cart.push(productId);
+            updateCartDisplay();
+            
+            // Visual feedback
+            const button = document.querySelector(`.add-to-cart-btn[data-id="${productId}"]`);
+            const originalText = button.innerHTML;
+            button.innerHTML = '¡Añadido!';
+            button.style.backgroundColor = '#10b981';
+            button.style.color = 'white';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.backgroundColor = '';
+                button.style.color = '';
+            }, 1500);
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            elements.cartCount.textContent = `Carrito (${cart.length})`;
+        }
+
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
